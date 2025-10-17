@@ -1,0 +1,118 @@
+1.
+//Rectangle Class — Define a class with width and height, and print dimensions.
+#include <iostream>
+using namespace std;
+
+class Rectangle {
+private:
+    double width;
+    double height;
+
+public:
+    void printDimensions() {
+        cout << "Width: " << width << ", Height: " << height << endl;
+    }
+};
+
+int main() {
+    Rectangle r;
+    // set values directly (not best practice, but simple for O1 demo)
+    // We can access fields directly only if they were public; here they're private,
+    // so this code assumes we manually set them through a constructor or setters
+    // — but for O1 the main idea is: we created r and will demo printing after
+    // setting values in the next steps.
+    return 0;
+}
+
+2.
+//Calculate Area — Add a method getArea() that returns width × height.
+#include <iostream>
+using namespace std;
+
+class Rectangle {
+private:
+    double width;
+    double height;
+
+public:
+    double getArea() {
+        return width * height;
+    }
+
+    void printDimensions() {
+        cout << "Width: " << width << ", Height: " << height << endl;
+    }
+
+    // For the demo we add simple setters so we can give values
+    void setWidth(double w) { width = w; }
+    void setHeight(double h) { height = h; }
+};
+
+int main() {
+    Rectangle r;
+    r.setWidth(3.0);
+    r.setHeight(4.0);
+    r.printDimensions();
+    cout << "Area: " << r.getArea() << endl; // prints 12
+    return 0;
+}
+
+3.
+//Multiple Constructors — default and parameterized, plus getArea and print.
+#include <iostream>           // allows input/output (cout, endl)
+using namespace std;          // so we can write cout instead of std::cout
+
+class Rectangle {
+private:
+    double width;             // stores rectangle width
+    double height;            // stores rectangle height
+
+public:
+    // Default constructor: called when no values are provided.
+    // It initializes width and height to 0.
+    Rectangle() : width(0.0), height(0.0) { }
+
+    // Parameterized constructor: called when we create a Rectangle with values.
+    Rectangle(double w, double h) : width(w), height(h) { }
+
+    // Setter for width (allows setting width after object creation)
+    void setWidth(double w) { width = w; }
+
+    // Setter for height
+    void setHeight(double h) { height = h; }
+
+    // Getter for width (marked const because it doesn't change the object)
+    double getWidth() const { return width; }
+
+    // Getter for height
+    double getHeight() const { return height; }
+
+    // Method to compute and return area = width * height
+    double getArea() const { return width * height; }
+
+    // Print the dimensions to the screen
+    void printDimensions() const {
+        cout << "Width: " << width << ", Height: " << height << endl;
+    }
+};
+
+int main() {
+    Rectangle r1;                   // calls default constructor (width=0, height=0)
+    Rectangle r2(3.5, 4.2);         // calls parameterized constructor
+
+    cout << "r1: "; r1.printDimensions();
+    cout << "r2: "; r2.printDimensions();
+
+    cout << "Area of r2: " << r2.getArea() << endl;
+
+    // Update r1 using setters and show updated values and area
+    r1.setWidth(5.0);
+    r1.setHeight(6.0);
+    cout << "After setting r1: ";
+    r1.printDimensions();
+    cout << "Area of r1: " << r1.getArea() << endl;
+
+    return 0;
+}
+
+
